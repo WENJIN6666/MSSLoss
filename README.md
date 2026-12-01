@@ -7,10 +7,9 @@
 **Forecast the values. Preserve the shape.**
 
 [![TMLR 2026](https://img.shields.io/badge/TMLR-2026-243447?style=for-the-badge)](https://openreview.net/forum?id=zbV0nIOSIA)
-[![Python 3.9](https://img.shields.io/badge/Python-3.9-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![PyTorch 2.0](https://img.shields.io/badge/PyTorch-2.0-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)](https://pytorch.org/)
+[![Licenses](https://img.shields.io/badge/Licenses-See_details-6A4C93?style=for-the-badge)](#license)
 
-[Paper](https://openreview.net/forum?id=zbV0nIOSIA) · [Overview](#overview) · [Quick start](#quick-start) · [Reproduction](#reproduction) · [Citation](#citation)
+[Paper](https://openreview.net/forum?id=zbV0nIOSIA) · [Overview](#overview) · [Quick start](#quick-start) · [Reproduction](#reproduction) · [Citation](#citation) · [License](#license)
 
 </div>
 
@@ -24,23 +23,11 @@
 |:---:|:---:|:---:|
 | LSE magnitude supervision on the original forecast | Pearson-correlation supervision after moving-average smoothing | Inverse gradient-norm weighting between the two objectives |
 
-```mermaid
-flowchart LR
-    A[Ground truth] --> C[Original scale]
-    B[Forecast] --> C
-    C --> D[LSE magnitude loss]
-    A --> E[Moving average]
-    B --> E
-    E --> F[Coarse-scale correlation loss]
-    D --> G[Dynamic weighting]
-    F --> G
-    G --> H[MSSLoss]
+<p align="center">
+  <img src="assets/figure2-window-sweep.gif" width="100%" alt="Figure 2 animation showing the moving-average window increasing from 2 to 24 and the corresponding coarse-scale trajectories and Pearson correlations.">
+</p>
 
-    style D fill:#fff0e8,stroke:#ee6c4d,color:#243447
-    style F fill:#e8f1ff,stroke:#3d5a80,color:#243447
-    style G fill:#f3edff,stroke:#7b61a8,color:#243447
-    style H fill:#243447,stroke:#243447,color:#ffffff
-```
+<p align="center"><sub>The moving-average window increases by one every second; the coarse-scale trajectories and Pearson correlations update accordingly.</sub></p>
 
 The repository provides one command interface for paired **MSE** and **MSSLoss** experiments while preserving each backbone's experiment configuration.
 
@@ -211,6 +198,17 @@ If you find this work useful, please cite:
   url     = {https://openreview.net/forum?id=zbV0nIOSIA}
 }
 ```
+
+## License
+
+This repository contains adapted implementations of several forecasting backbones. Licensing information for the bundled upstream code is retained in the corresponding subdirectories:
+
+- [`DLinear/LICENSE`](DLinear/LICENSE)
+- [`CycleNet/LICENSE`](CycleNet/LICENSE)
+- [`PatchTST/LICENSE`](PatchTST/LICENSE)
+- [`iTransformer/LICENSE`](iTransformer/LICENSE)
+
+A repository-wide license for the release-specific runner and MSSLoss integration has not yet been declared. Please review the applicable upstream licenses before reuse.
 
 ---
 
