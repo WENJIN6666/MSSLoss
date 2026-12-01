@@ -4,8 +4,6 @@
 
 ### Multi-Scale Structural Supervision for Time-Series Forecasting
 
-**Forecast the values. Preserve the shape.**
-
 [![TMLR 2026](https://img.shields.io/badge/TMLR-2026-243447?style=for-the-badge)](https://openreview.net/forum?id=zbV0nIOSIA)
 [![Licenses](https://img.shields.io/badge/Licenses-See_details-6A4C93?style=for-the-badge)](#license)
 
